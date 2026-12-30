@@ -147,18 +147,18 @@
             <p class="text-sm text-parchment-muted flex items-center gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-parchment-dim"></span>
-                Current location: <strong class="text-parchment font-medium">Not yet captured</strong>
+                Current location: <strong class="text-parchment font-medium">Rosymorn Monastery</strong>
               </span>
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-950/60 text-gold-light border border-gold/30">Act I (nearing the end)</span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slateDark text-parchment-muted border border-slateBorder">Source: PS5 journal screenshots</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slateDark text-parchment-muted border border-slateBorder">Source: PS5 journal screenshots and session notes</span>
           </div>
         </div>
         <div class="rounded-xl bg-gold/10 border border-gold/40 p-4">
           <p class="text-[11px] uppercase tracking-wider font-bold text-gold-light mb-0.5">Next Session</p>
-          <p class="text-sm sm:text-[15px] text-parchment leading-snug">Quest log captured. Character sheets, location, and the next steps still need screenshots.</p>
+          <p class="text-sm sm:text-[15px] text-parchment leading-snug">1. Kill the one remaining enemy from the monastery fight. 2. Resurrect Astro.</p>
         </div>
       </div>
     </section>
@@ -199,12 +199,14 @@
             <ul class="space-y-2">
               <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Rescue Wulbren</strong>, <strong class="text-parchment">Rescue the Grand Duke</strong></li>
               <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Find the Nightsong</strong>, <strong class="text-parchment">Search the Cellar</strong> (necromancy tome)</li>
-              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Discover the Artefact’s Secrets</strong> (githyanki crèche)</li>
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Discover the Artefact’s Secrets</strong> (find the Githyanki Crèche captain, find a way in)</li>
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Steal a Githyanki Egg</strong> (Lady Esther paid us up front; the Society of Brilliance wants it)</li>
               <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Free the Artist</strong>, <strong class="text-parchment">Help the Spirit of the Amulet</strong></li>
             </ul>
             <p class="text-xs uppercase tracking-wider font-semibold text-parchment-muted pt-2">Companions</p>
             <ul class="space-y-2">
               <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Shadowheart</strong> (Daughter of Darkness), <strong class="text-parchment">Karlach</strong> (Our Fiery Friend), <strong class="text-parchment">Wyll</strong> (The Blade of Frontiers), <strong class="text-parchment">Astarion</strong> (The Pale Elf), <strong class="text-parchment">Gale</strong> (The Wizard of Waterdeep)</li>
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Our Fiery Friend (Karlach):</strong> Deal with the Paladins of Tyr; Dammon may help with her engine</li>
             </ul>
             <p class="text-xs text-parchment-dim pt-2">Get Past the Rubble (under The Adamantine Forge): status not captured.</p>
           </div>
@@ -339,6 +341,9 @@
     // Dates are not shown in the journal, so entries are in the game's quest-list order and undated.
 
     const TIMELINE_EVENTS = [
+      { id: 's1229', act: 'act1', session: 'Session 12/29', date: '12/29', title: 'Githyanki Crèche, Side Quests & the Monastery Brawl', newest: true,
+        summary: 'The party moved toward the Githyanki Crèche, picked up new side quests, and got into a large fight in the monastery after accidentally combining enemies from two separate areas. One enemy remains, and Astro needs to be resurrected.',
+        decisions: ['Monastery fight: enemies from two separate areas were pulled together by accident. One enemy is still alive, and Astro is down.', 'Steal a Githyanki Egg (active): Lady Esther paid us up front to steal an egg from the githyanki. The Society of Brilliance wants to incubate and raise it.', 'Discover the Artefact’s Secrets (active): the guards at the crèche mentioned a captain. Still to do: find a way in, follow the githyanki map, and find the crèche.', 'Our Fiery Friend (active): Dammon, a tiefling smith, may be able to help Karlach with her engine. Deal with the Paladins of Tyr is still open.', 'Travel through the Mountain Pass (active): the party chose the pass. The journal’s next step is to reach it.'] },
       { id: 'q1', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Escape the Nautiloid & Defeat the Duergar Intruders', newest: false,
         summary: 'Both completed. The nautiloid escape and the sovereign’s refuge.',
         decisions: ['Escape the Nautiloid: “We escaped the Hells on the nautiloid.”', 'Defeat the Duergar Intruders: reached the sovereign’s refuge and found a long-dead drow scholar’s valuables.'] },
@@ -360,7 +365,7 @@
       { id: 'q7', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Lae’zel, Zariel’s Followers, Arabella, and the Captive', newest: false,
         summary: 'Completed quests from the earlier journal capture.',
         decisions: ['Free Lae’zel: we defeated Lae’zel.', 'Hunt the Devil: we defeated Zariel’s followers; Karlach is safe, for now.', 'Save Arabella: Arabella is safe; her parents are grateful.', 'Rescue the Illithids’ Captive: the survivor aboard the nautiloid is Shadowheart; we went our separate ways.'] },
-      { id: 'm1', act: 'act1', session: 'Main Quest', date: 'Undated', title: 'Travel to Moonrise Towers', newest: true,
+      { id: 'm1', act: 'act1', session: 'Main Quest', date: 'Undated', title: 'Travel to Moonrise Towers', newest: false,
         summary: 'Halsin joined the party. Routes to Moonrise Towers are being explored, and the search for a parasite cure continues.',
         decisions: ['Travel through the Mountain Pass (active): Halsin said a pass leads to Moonrise Towers but may be dangerous. Journal still shows “Reach the mountain pass.” as open.', 'Travel through the Underdark (active): the Absolute sent agents to Grymforge, so a route should link Grymforge and Moonrise Towers. Still to do: find the secret entrance and travel through the Temple of Selûne.', 'Rescue the Druid Halsin (completed): Halsin joined us for Moonrise Towers.'] },
       { id: 'm1b', act: 'act1', session: 'Main Quest', date: 'Undated', title: 'Find a Cure (active)', newest: false,
