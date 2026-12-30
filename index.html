@@ -136,57 +136,29 @@
   <!-- Main Container -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-    <!-- 1. HERO / "AT A GLANCE" BANNER -->
+    <!-- 1. HERO / STATUS BANNER -->
     <section class="rounded-2xl bg-gradient-to-br from-slateCard via-slateDark to-obsidian p-5 sm:p-7 gold-border-glow relative overflow-hidden">
-      <!-- Subtle decorative corner accent -->
       <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
-
       <div class="relative z-10 space-y-4">
-        <!-- Title & Status Badges -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-1.5">
             <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Shared Session Recap</p>
-            <h1 class="font-display text-2xl sm:text-3xl font-bold text-parchment tracking-wide">
-              Baldurians — BG3 Campaign Hub
-            </h1>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-parchment tracking-wide">Baldurians — BG3 Campaign Hub</h1>
             <p class="text-sm text-parchment-muted flex items-center gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Current Location: <strong class="text-parchment font-medium">Last Light Inn</strong>
+                <span class="w-2 h-2 rounded-full bg-parchment-dim"></span>
+                Current location: <strong class="text-parchment font-medium">Not yet captured</strong>
               </span>
-              <span class="text-slateBorder">•</span>
-              <span class="text-emerald-300/90 text-xs font-medium">Safe Zone / Long Rest Ready</span>
             </p>
           </div>
-
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-950/60 text-gold-light border border-gold/30">
-              Act II: Shadow-Cursed Lands
-            </span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slateDark text-parchment border border-slateBorder">
-              Party Level 7
-            </span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slateDark text-parchment-muted border border-slateBorder">
-              Last Session: Session 14 (Dec 28, 2026)
-            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-950/60 text-gold-light border border-gold/30">Act I (nearing the end)</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slateDark text-parchment-muted border border-slateBorder">Source: PS5 journal screenshots</span>
           </div>
         </div>
-
-        <!-- Highlighted "First Thing When We Load In" Callout -->
-        <div class="rounded-xl bg-gold/10 border border-gold/40 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-gold/20 border border-gold/40 flex items-center justify-center shrink-0 text-gold-light">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="text-[11px] uppercase tracking-wider font-bold text-gold-light mb-0.5">
-              First Thing When We Load In
-            </p>
-            <p class="text-sm sm:text-[15px] text-parchment leading-snug">
-              Speak with <strong class="text-gold-light font-semibold">Isobel</strong> upstairs before leaving camp, then head west toward the <strong class="text-gold-light font-semibold">House of Healing</strong>.
-            </p>
-          </div>
+        <div class="rounded-xl bg-gold/10 border border-gold/40 p-4">
+          <p class="text-[11px] uppercase tracking-wider font-bold text-gold-light mb-0.5">Next Session</p>
+          <p class="text-sm sm:text-[15px] text-parchment leading-snug">Quest log captured. Character sheets, location, and the next steps still need screenshots.</p>
         </div>
       </div>
     </section>
@@ -201,7 +173,7 @@
           Plot Timeline
         </button>
         <button data-tab="builds" role="tab" aria-selected="false" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-parchment-muted hover:text-parchment transition-colors whitespace-nowrap cursor-pointer">
-          Party Builds (4)
+          Party Builds
         </button>
         <button data-tab="loot" role="tab" aria-selected="false" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-parchment-muted hover:text-parchment transition-colors whitespace-nowrap cursor-pointer">
           Loot &amp; Reminders
@@ -212,103 +184,45 @@
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        <!-- Active Objectives (2 cols) -->
         <div class="lg:col-span-2 card-surface rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex items-center justify-between border-b border-slateBorder pb-3">
-            <h2 class="font-display text-lg font-bold text-gold-light">Active Objectives</h2>
-            <span class="text-xs text-parchment-dim">Act II Progress</span>
+            <h2 class="font-display text-lg font-bold text-gold-light">Active Quests</h2>
+            <span class="text-xs text-parchment-dim">From journal</span>
           </div>
-
-          <div class="space-y-3">
-            <h3 class="text-xs uppercase tracking-wider font-semibold text-parchment-muted">Immediate (Next Session)</h3>
-
-            <div class="rounded-xl bg-slateDark border border-slateBorder p-4 flex items-start gap-3">
-              <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
-              <div>
-                <p class="text-sm font-semibold text-parchment">Seek Protection from the Shadow Curse (Isobel)</p>
-                <p class="text-xs text-parchment-muted mt-1 leading-relaxed">
-                  Meet Selûnite cleric Isobel on the upper floor of Last Light Inn to receive her blessing. Be ready—Jaheira warned us Marcus may make a move.
-                </p>
-              </div>
-            </div>
-
-            <div class="rounded-xl bg-slateDark border border-slateBorder p-4 flex items-start gap-3">
-              <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0"></span>
-              <div>
-                <p class="text-sm font-semibold text-parchment">Investigate the House of Healing (West)</p>
-                <p class="text-xs text-parchment-muted mt-1 leading-relaxed">
-                  Track down the lute/clue tied to the unconscious Flaming Fist (Art Cullagh) and see what Malus Thorm is guarding.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-3 pt-2">
-            <h3 class="text-xs uppercase tracking-wider font-semibold text-parchment-muted">Backburner / Act-Wide</h3>
-            <ul class="space-y-2 text-sm text-parchment-muted">
-              <li class="flex items-start gap-2.5">
-                <span class="text-gold mt-0.5">◆</span>
-                <span><strong class="text-parchment font-medium">Infiltrate Moonrise Towers:</strong> Pose as True Souls to learn why Ketheric Thorm is invulnerable and rescue the Tiefling prisoners.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-gold mt-0.5">◆</span>
-                <span><strong class="text-parchment font-medium">Find the Nightsong:</strong> Shadowheart wants to check the Thorm Mausoleum north of the town square.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-gold mt-0.5">◆</span>
-                <span><strong class="text-parchment font-medium">Lift the Shadow Curse:</strong> Help Halsin wake Art Cullagh so Thaniel's trail can be followed.</span>
-              </li>
+          <div class="space-y-3 text-sm text-parchment-muted">
+            <p class="text-xs uppercase tracking-wider font-semibold text-parchment-muted">Main Quest</p>
+            <ul class="space-y-2">
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Travel to Moonrise Towers:</strong> reach the mountain pass, or travel through the Underdark via Grymforge</li>
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Find a Cure:</strong> find a way to remove the mind flayer parasite</li>
             </ul>
+            <p class="text-xs uppercase tracking-wider font-semibold text-parchment-muted pt-2">Shadow-Cursed Lands &amp; Side</p>
+            <ul class="space-y-2">
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Rescue Wulbren</strong>, <strong class="text-parchment">Rescue the Grand Duke</strong></li>
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Find the Nightsong</strong>, <strong class="text-parchment">Search the Cellar</strong> (necromancy tome)</li>
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Discover the Artefact’s Secrets</strong> (githyanki crèche)</li>
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Free the Artist</strong>, <strong class="text-parchment">Help the Spirit of the Amulet</strong></li>
+            </ul>
+            <p class="text-xs uppercase tracking-wider font-semibold text-parchment-muted pt-2">Companions</p>
+            <ul class="space-y-2">
+              <li class="rounded-xl bg-slateDark border border-slateBorder p-3"><strong class="text-parchment">Shadowheart</strong> (Daughter of Darkness), <strong class="text-parchment">Karlach</strong> (Our Fiery Friend), <strong class="text-parchment">Wyll</strong> (The Blade of Frontiers), <strong class="text-parchment">Astarion</strong> (The Pale Elf), <strong class="text-parchment">Gale</strong> (The Wizard of Waterdeep)</li>
+            </ul>
+            <p class="text-xs text-parchment-dim pt-2">Get Past the Rubble (under The Adamantine Forge): status not captured.</p>
           </div>
         </div>
-
-        <!-- Party Reminders & Quick Snapshot (1 col) -->
         <div class="space-y-6">
-          <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
-            <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Party Snapshot</h2>
-            <div class="space-y-2.5 text-sm">
-              <div class="flex items-center justify-between py-1.5 border-b border-slateBorder/50">
-                <span class="font-semibold text-parchment">Tav</span>
-                <span class="text-xs text-parchment-muted">Gloom Stalker 5 / Rogue 2</span>
-              </div>
-              <div class="flex items-center justify-between py-1.5 border-b border-slateBorder/50">
-                <span class="font-semibold text-parchment">Shadowheart</span>
-                <span class="text-xs text-parchment-muted">Light Cleric 7</span>
-              </div>
-              <div class="flex items-center justify-between py-1.5 border-b border-slateBorder/50">
-                <span class="font-semibold text-parchment">Karlach</span>
-                <span class="text-xs text-parchment-muted">Berserker Barbarian 7</span>
-              </div>
-              <div class="flex items-center justify-between py-1.5">
-                <span class="font-semibold text-parchment">Gale</span>
-                <span class="text-xs text-parchment-muted">Evocation Wizard 7</span>
-              </div>
-            </div>
-            <button type="button" onclick="switchTab('builds')" class="w-full py-2 rounded-lg text-xs font-semibold bg-slateDark hover:bg-slateBorder text-gold-light border border-slateBorder transition-colors cursor-pointer">
-              View Full Character Builds →
-            </button>
-          </div>
-
           <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-3">
-            <h2 class="font-display text-base font-bold text-gold-light">Critical Reminders</h2>
+            <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Party Snapshot</h2>
+            <p class="text-sm text-parchment-muted">Awaiting character-sheet screenshots from each player.</p>
+            <button type="button" onclick="switchTab('builds')" class="w-full py-2 rounded-lg text-xs font-semibold bg-slateDark hover:bg-slateBorder text-gold-light border border-slateBorder transition-colors cursor-pointer">Party Builds →</button>
+          </div>
+          <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-3">
+            <h2 class="font-display text-base font-bold text-gold-light">Still Needed</h2>
             <ul class="space-y-2 text-xs sm:text-sm text-parchment-muted">
-              <li class="flex items-start gap-2">
-                <span class="text-amber-400">!</span>
-                <span>Visit <strong class="text-parchment">Dammon</strong> at the forge before leaving—Karlach has 1 Infernal Iron ready for her second upgrade.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-amber-400">!</span>
-                <span>Do <strong class="text-parchment">not</strong> unequip the Moonlantern unless Isobel's blessing + light sources are active.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-amber-400">!</span>
-                <span>Save <strong class="text-parchment">Long Rest</strong> until after checking merchants for daily restock.</span>
-              </li>
+              <li>• Character sheets (class, subclass, feats, spells)</li>
+              <li>• Current location and map screenshot</li>
             </ul>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -334,13 +248,10 @@
 
     <!-- TAB 3: PARTY BUILDS -->
     <section id="tab-builds" class="tab-panel hidden space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="font-display text-xl font-bold text-gold-light">Party Builds &amp; Strategy</h2>
-          <p class="text-xs sm:text-sm text-parchment-muted">Updated from PS5 character sheets. Level 7 snapshot with planned level-ups and gear targets.</p>
-        </div>
+      <div>
+        <h2 class="font-display text-xl font-bold text-gold-light">Party Builds &amp; Strategy</h2>
+        <p class="text-xs sm:text-sm text-parchment-muted">Filled in from character-sheet screenshots. None captured yet.</p>
       </div>
-
       <div id="buildsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Populated by JavaScript -->
       </div>
@@ -349,91 +260,29 @@
     <!-- TAB 4: LOOT & REMINDERS -->
     <section id="tab-loot" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-        <!-- Before Next Long Rest Checklist -->
         <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-slateBorder pb-3">
             <div>
               <h2 class="font-display text-lg font-bold text-gold-light">Before Next Long Rest</h2>
-              <p class="text-xs text-parchment-muted">Interactive checklist (saved locally in your browser)</p>
+              <p class="text-xs text-parchment-muted">Saved locally in your browser</p>
             </div>
-            <span id="checklistProgress" class="text-xs font-semibold text-gold-light bg-gold/10 px-2.5 py-1 rounded-full border border-gold/30">0 / 4</span>
+            <span id="checklistProgress" class="text-xs font-semibold text-gold-light bg-gold/10 px-2.5 py-1 rounded-full border border-gold/30">0 / 0</span>
           </div>
-
-          <div id="checklistContainer" class="space-y-2.5">
-            <!-- Populated by JavaScript -->
-          </div>
+          <div id="checklistContainer" class="space-y-2.5"></div>
+          <p class="text-xs text-parchment-dim">No items yet.</p>
         </div>
-
-        <!-- Shared Quest Items -->
         <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
           <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Shared Quest Items</h2>
-          <div class="space-y-3 text-sm">
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
-              <div>
-                <p class="font-semibold text-parchment">Moonlantern (Dolly Dolly Dolly)</p>
-                <p class="text-xs text-parchment-muted">Prevents deep shadow curse damage</p>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Held by Tav</span>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
-              <div>
-                <p class="font-semibold text-parchment">Infernal Iron (x1)</p>
-                <p class="text-xs text-parchment-muted">For Karlach's heart upgrade with Dammon</p>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Held by Karlach</span>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
-              <div>
-                <p class="font-semibold text-parchment">Mysterious Artefact (Astral Prism)</p>
-                <p class="text-xs text-parchment-muted">Shields party from the Absolute's voice</p>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Held by Shadowheart</span>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
-              <div>
-                <p class="font-semibold text-parchment">Blood of Lathander</p>
-                <p class="text-xs text-parchment-muted">Act I Creche relic (blinds nearby undead)</p>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Equipped: Shadowheart</span>
-            </div>
-          </div>
+          <p class="text-sm text-parchment-muted">Not captured yet. Inventory screenshots will fill this in.</p>
         </div>
-
-        <!-- Unresolved Loot Wishlist (Full Width) -->
         <div class="lg:col-span-2 card-surface rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Unresolved Loot Wishlist</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
-              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Tav</p>
-              <p class="text-sm font-semibold text-parchment">Risky Ring / Ne'er Misser</p>
-              <p class="text-xs text-parchment-muted">Check Araj &amp; Roah Moonglow at Moonrise Towers.</p>
-            </div>
-            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
-              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Shadowheart</p>
-              <p class="text-sm font-semibold text-parchment">Luminous Gloves / Coruscation Ring</p>
-              <p class="text-xs text-parchment-muted">Stack more Radiant Orbs around the inn/cellar.</p>
-            </div>
-            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
-              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Karlach</p>
-              <p class="text-sm font-semibold text-parchment">Potion of Everlasting Vigour</p>
-              <p class="text-xs text-parchment-muted">Permanent +2 STR from Araj at Moonrise Towers.</p>
-            </div>
-            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
-              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Gale</p>
-              <p class="text-sm font-semibold text-parchment">Potent Robe / Spellmight gear</p>
-              <p class="text-xs text-parchment-muted">Rescue Tiefling prisoners for Alfira's reward.</p>
-            </div>
-          </div>
+          <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Loot Wishlist</h2>
+          <p class="text-sm text-parchment-muted">Not captured yet.</p>
         </div>
-
       </div>
     </section>
 
-  </main>
+    </main>
 
   <!-- Footer -->
   <footer class="border-t border-slateBorder/70 mt-8 py-5 text-center text-xs text-parchment-dim">
@@ -486,137 +335,72 @@
 
   <!-- Application Logic & Sample Campaign Data -->
   <script>
-    // ---------- 1. CAMPAIGN DATA ----------
+    // ---------- 1. CAMPAIGN DATA (from journal screenshots) ----------
+    // Dates are not shown in the journal, so entries are in the game's quest-list order and undated.
 
     const TIMELINE_EVENTS = [
-      {
-        id: 's14',
-        act: 'act2',
-        session: 'Session 14',
-        date: 'Dec 28, 2026',
-        title: 'Arrived at Last Light Inn & Ambush on the Drider',
-        newest: true,
-        summary: 'Entered the Shadow-Cursed Lands via the Mountain Pass, ambushed Kar’niss with the Harpers, claimed the Moonlantern, and reached safety at Last Light Inn.',
-        decisions: [
-          'Spared Dolly Dolly Dolly inside the Moonlantern to earn permanent curse protection.',
-          'Spoke with Jaheira and vouched for the party using the Astral Prism.',
-          'Confirmed Dammon, Rolan, and Alfira survived Act I and are currently inside the inn.'
-        ]
-      },
-      {
-        id: 's13',
-        act: 'act2',
-        session: 'Session 13',
-        date: 'Dec 12, 2026',
-        title: 'Departure from the Githyanki Crèche',
-        newest: false,
-        summary: 'Claimed the Blood of Lathander beneath Rosymorn Monastery after solving the ceremonial weapon puzzle, then headed south into the cursed mists.',
-        decisions: [
-          'Shadowheart equipped the Blood of Lathander for Act II undead encounters.',
-          'Lae’zel stayed at camp while we cleared the vault.'
-        ]
-      },
-      {
-        id: 's12',
-        act: 'act1',
-        session: 'Session 11–12',
-        date: 'Nov 22, 2026',
-        title: 'Grymforge & The Underdark Crossing',
-        newest: false,
-        summary: 'Defeated Grym using the forge hammer, freed the trapped gnomes and True Soul Nere, and forged Adamantine Scale Mail + Adamantine Shield.',
-        decisions: [
-          'Forged Adamantine Scale Mail for Shadowheart and the Shield for Gale/frontline swap.',
-          'Took the Grymforge elevator scout route before pivoting back to grab the Crèche relic.'
-        ]
-      },
-      {
-        id: 's10',
-        act: 'act1',
-        session: 'Session 1–10',
-        date: 'Oct 2026',
-        title: 'The Emerald Grove & Goblin Camp',
-        newest: false,
-        summary: 'Survived the Nautiloid crash, recruited the core party, exposed Kagha’s Shadow Druid plot, and eliminated all three goblin leaders to save the Tieflings.',
-        decisions: [
-          'Rescued Halsin and celebrated the Tiefling party at camp.',
-          'Karlach received her first Infernal Iron heart upgrade from Dammon.'
-        ]
-      }
+      { id: 'q1', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Escape the Nautiloid & Defeat the Duergar Intruders', newest: false,
+        summary: 'Both completed. The nautiloid escape and the sovereign’s refuge.',
+        decisions: ['Escape the Nautiloid: “We escaped the Hells on the nautiloid.”', 'Defeat the Duergar Intruders: reached the sovereign’s refuge and found a long-dead drow scholar’s valuables.'] },
+      { id: 'q2', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Free True Soul Nere & Blind the Absolute', newest: false,
+        summary: 'Nere was freed and the scrying eye was destroyed.',
+        decisions: ['Free True Soul Nere: “We turned on Nere.”', 'Blind the Absolute: “We destroyed the scrying eye and completed our part of the deal.”'] },
+      { id: 'q3', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Save the Refugees', newest: false,
+        summary: 'The road was made safe and the tieflings left for Baldur’s Gate.',
+        decisions: ['Defeat the Goblins: the roads are safe, and the tieflings are ready to leave.', 'Save the First Druid: Rath pointed us to a hidden vault locked by runes in the Enclave Library.'] },
+      { id: 'q4', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Avenge Glut’s Circle & Deliver Nere’s Head', newest: false,
+        summary: 'We refused to help destroy Sovereign Spaw, and Glut attacked us.',
+        decisions: ['Avenge Glut’s Circle: “We refused to help destroy Sovereign Spaw. Glut attacked us.”', 'Deliver Nere’s Head: Sovereign Spaw rewarded us for delivering Nere’s head.'] },
+      { id: 'q5', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Shipments, Gnomes, Mayrina, and the Ruins', newest: false,
+        summary: 'A string of side quests across the region.',
+        decisions: ['Find the Missing Shipment: Zarys rewarded us for defending her agents.', 'Find the Mushroom Picker: Derryth has her husband back.', 'Rescue the Gnome: after rescuing Barcus Wroot, we parted ways.', 'Save Mayrina: we destroyed the wand that could revive her husband.', 'Save the Grymforge Gnomes: journal text reads as ongoing, though marked completed.', 'Explore the Ruins: the strange figure said he would see us again.'] },
+      { id: 'q6', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Masterwork Weapon, Volo, and the Adamantine Forge', newest: false,
+        summary: 'Crafting and recruiting.',
+        decisions: ['Finish the Masterwork Weapon: we forged a masterwork dagger.', 'Rescue Volo: Volo has decided to remain in our camp.', 'The Adamantine Forge: we crafted something of legend; more ore would allow another forging.', 'Get Past the Rubble: status not captured.'] },
+      { id: 'q7', act: 'act1', session: 'Early Act I', date: 'Undated', title: 'Lae’zel, Zariel’s Followers, Arabella, and the Captive', newest: false,
+        summary: 'Completed quests from the earlier journal capture.',
+        decisions: ['Free Lae’zel: we defeated Lae’zel.', 'Hunt the Devil: we defeated Zariel’s followers; Karlach is safe, for now.', 'Save Arabella: Arabella is safe; her parents are grateful.', 'Rescue the Illithids’ Captive: the survivor aboard the nautiloid is Shadowheart; we went our separate ways.'] },
+      { id: 'm1', act: 'act1', session: 'Main Quest', date: 'Undated', title: 'Travel to Moonrise Towers', newest: true,
+        summary: 'Halsin joined the party. Routes to Moonrise Towers are being explored, and the search for a parasite cure continues.',
+        decisions: ['Travel through the Mountain Pass (active): Halsin said a pass leads to Moonrise Towers but may be dangerous. Journal still shows “Reach the mountain pass.” as open.', 'Travel through the Underdark (active): the Absolute sent agents to Grymforge, so a route should link Grymforge and Moonrise Towers. Still to do: find the secret entrance and travel through the Temple of Selûne.', 'Rescue the Druid Halsin (completed): Halsin joined us for Moonrise Towers.'] },
+      { id: 'm1b', act: 'act1', session: 'Main Quest', date: 'Undated', title: 'Find a Cure (active)', newest: false,
+        summary: 'Objective: find a way to remove the mind flayer parasite. Several leads have failed.',
+        decisions: ['Ask the Goblin Priestess for Help (completed): Priestess Gut died before she could help.', 'Get Help from Auntie Ethel (completed): Auntie Ethel died before she could help.', 'Get Help from Healer Nettie (completed): Nettie poisoned us, hoping to kill us before we turned into mind flayers. We found a cure for her venom, but still none for the parasite.', 'Leads still open: an old woman who may help with the tadpole problem, and the druid’s apprentice mentioned in the journal.', 'Other notes: we met cultists of the Absolute, one of whom could communicate telepathically, which means they were infected too. Lae’zel is gone and could not lead us to the githyanki cure.'] },
+      { id: 'm2', act: 'act1', session: 'Shadow-Cursed Lands', date: 'Undated', title: 'Rescue Wulbren & Rescue the Grand Duke', newest: false,
+        summary: 'Both still active.',
+        decisions: ['Rescue Wulbren (active): the deep gnomes in Grymforge were freed, but their leader Wulbren was taken to Moonrise Towers.', 'Rescue the Grand Duke (active): Grand Duke Ravengard was captured by drow and taken west. Next: speak with Counsellor Florrick, search for survivors, and find a way into Waukeen’s Rest.'] },
+      { id: 'm3', act: 'act1', session: 'Nautiloid Crash Region', date: 'Undated', title: 'Find the Nightsong & Search the Cellar', newest: false,
+        summary: 'Both still active.',
+        decisions: ['Find the Nightsong (active): a book points to a hidden, underground Sharran temple near Moonrise Towers.', 'Search the Cellar (active): we found “The Necromancy of Thay” and must decide what to do with it.', 'Unlock the Ancient Tome (active): we found the gem, but the lock needs a keygem.', 'Destroy the Ancient Tome (active): only divine light can burn the book’s evil.'] },
+      { id: 'm4', act: 'act1', session: 'Baldur’s Gate & Personal', date: 'Undated', title: 'Free the Artist, Help the Spirit of the Amulet, Discover the Artefact’s Secrets', newest: false,
+        summary: 'Side and personal quests, all still active.',
+        decisions: ['Free the Artist (active): Oskar left for Baldur’s Gate. Help Oskar escape is still open.', 'Help the Spirit of the Amulet (active): the amulet’s spirit wants to return to its granddaughter at the Open Hand Temple in Wyrm’s Crossing. Find the lost amulet is still open.', 'Discover the Artefact’s Secrets (personal, active): a githyanki map points to a relic and a nearby githyanki crèche.'] },
+      { id: 'm5', act: 'act1', session: 'Companions', date: 'Undated', title: 'Companion storylines', newest: false,
+        summary: 'Each companion’s personal quest, as shown in the journal.',
+        decisions: ['Daughter of Darkness (Shadowheart, active): she worships Shar. Her wound is tied to punishments for straying from Shar’s teachings.', 'Our Fiery Friend (Karlach, active): we confronted the paladins chasing Karlach. Next: deal with the Paladins of Tyr.', 'The Blade of Frontiers (Wyll, active): Mizora turned Wyll into a devil. Next: talk to Wyll about Karlach and hunt down Karlach.', 'The Pale Elf (Astarion, active): a monster hunter named Gandrel wants to capture Astarion. Astarion is a vampire who fed on one of us.', 'The Wizard of Waterdeep (Gale, active): Gale’s condition is no longer responding to treatment. Next: treat Gale’s condition and keep travelling with him.'] }
     ];
 
     const PARTY_BUILDS = [
       {
-        name: 'Tav',
-        race: 'Wood Elf',
-        classLine: 'Gloom Stalker Ranger 5 / Rogue 2',
-        role: 'Striker / Scout',
-        hp: 58,
-        ac: 17,
-        level: 7,
-        accent: 'border-emerald-500/40',
-        badge: 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30',
-        stats: { STR: 10, DEX: 18, CON: 14, INT: 10, WIS: 14, CHA: 12 },
-        feats: ['Sharpshooter (Lvl 4)', 'Archery Fighting Style'],
-        abilities: ['Dread Ambusher', 'Cunning Action (Dash/Disengage/Hide)', 'Sneak Attack (1d6)', 'Hunter’s Mark', 'Pass Without Trace'],
-        gear: ['Titanstring Bow', 'Club of Hill Giant Strength (off-hand)', 'Yuan-Ti Scale Mail', 'Caustic Band'],
-        strategy: 'Level 8: Rogue 3 (Assassin) for guaranteed crits on surprised enemies. Keep Initiative high and always initiate combat from stealth. Loot wish: Risky Ring from Moonrise.'
-      },
-      {
-        name: 'Shadowheart',
-        race: 'Half-High Elf',
-        classLine: 'Light Domain Cleric 7',
-        role: 'Support / Radiant Orb',
-        hp: 56,
-        ac: 19,
-        level: 7,
+        name: 'Character 1 (name not shown)',
+        race: 'Half-Orc',
+        classLine: 'Cleric 1 (Life Domain) / Bard 5 (College of Lore)',
+        role: 'Not captured',
+        hp: 51,
+        ac: 21,
+        level: 6,
         accent: 'border-amber-500/40',
         badge: 'bg-amber-950/60 text-amber-300 border-amber-500/30',
-        stats: { STR: 12, DEX: 14, CON: 16, INT: 10, WIS: 18, CHA: 10 },
-        feats: ['War Caster (Lvl 4)'],
-        abilities: ['Radiance of the Dawn', 'Warding Flare', 'Spirit Guardians', 'Fireball', 'Mass Healing Word', 'Revivify'],
-        gear: ['Blood of Lathander', 'Luminous Armour', 'Adamantine Shield', 'Whispering Promise'],
-        strategy: 'Pop Spirit Guardians and run into undead packs to stack Radiant Orbs (massively lowering enemy hit chance). Level 8: ASI (+2 WIS to 20) for higher save DC. Loot wish: Coruscation Ring.'
-      },
-      {
-        name: 'Karlach',
-        race: 'Zariel Tiefling',
-        classLine: 'Berserker Barbarian 7',
-        role: 'Frontline Tank / Thrower',
-        hp: 84,
-        ac: 16,
-        level: 7,
-        accent: 'border-rose-500/40',
-        badge: 'bg-rose-950/60 text-rose-300 border-rose-500/30',
-        stats: { STR: 18, DEX: 14, CON: 16, INT: 8, WIS: 10, CHA: 10 },
-        feats: ['Tavern Brawler (Lvl 4)'],
-        abilities: ['Frenzied Throw', 'Enraged Throw (Prone)', 'Reckless Attack', 'Feral Instinct', 'Extra Attack'],
-        gear: ['Returning Pike', 'Ring of Flinging', 'Gloves of Uninhibited Kushigo', 'The Graceful Cloth / Medium'],
-        strategy: 'Use Enraged Throw from high ground to knock casters prone and trigger huge Tavern Brawler bonus damage. Level 8: Fighter/Thief Rogue dip planning. Loot wish: Potion of Everlasting Vigour (+2 STR).'
-      },
-      {
-        name: 'Gale',
-        race: 'Human',
-        classLine: 'Evocation Wizard 7',
-        role: 'AOE Blaster / Control',
-        hp: 46,
-        ac: 15,
-        level: 7,
-        accent: 'border-sky-500/40',
-        badge: 'bg-sky-950/60 text-sky-300 border-sky-500/30',
-        stats: { STR: 8, DEX: 14, CON: 14, INT: 18, WIS: 12, CHA: 10 },
-        feats: ['Alert (Lvl 4)'],
-        abilities: ['Sculpt Spells (No Friendly Fire)', 'Fireball', 'Counterspell', 'Haste', 'Magic Missile', 'Wall of Fire'],
-        gear: ['Melf’s First Staff', 'Protecty Sparkswall', 'Spellsparkler (swap)', 'Amulet of Misty Step'],
-        strategy: 'Because of Sculpt Spells, drop Fireball & Wall of Fire right on top of Karlach/Shadowheart safely. Hold Counterspell reactions for enemy mages. Level 8: ASI (+2 INT to 20).'
+        stats: { STR: 8, DEX: 14, CON: 16, INT: 8, WIS: 12, CHA: 18 },
+        feats: [],
+        abilities: ['Background: Outlander', 'Deity: Oghma', 'Saving throws: WIS, CHA', 'Initiative +2 · Movement 40ft · Darkvision 40ft'],
+        gear: ['Equipped items not named in this screenshot'],
+        strategy: 'Not captured yet. Feats, spells, and the build plan need the Inventory, Characteristics, and spellbook screenshots from this player.'
       }
     ];
 
-    const DEFAULT_CHECKLIST = [
-      { id: 'c1', text: 'Talk to Isobel upstairs before leaving Last Light Inn', checked: false },
-      { id: 'c2', text: 'Give Dammon the Infernal Iron for Karlach’s second upgrade', checked: false },
-      { id: 'c3', text: 'Check Quartermaster Talli for camp supplies & arrows', checked: true },
-      { id: 'c4', text: 'Ensure Shadowheart has Spirit Guardians & Daylight prepared', checked: false }
-    ];
+
+    const DEFAULT_CHECKLIST = [];
 
     // ---------- 2. RENDER FUNCTIONS ----------
 
@@ -658,6 +442,7 @@
 
     function renderBuilds() {
       const grid = document.getElementById('buildsGrid');
+      if (!PARTY_BUILDS.length) { grid.innerHTML = '<p class="text-sm text-parchment-muted">No character sheets captured yet.</p>'; return; }
       grid.innerHTML = PARTY_BUILDS.map(char => `
         <article class="card-surface rounded-2xl p-5 sm:p-6 border ${char.accent} flex flex-col gap-4">
           <!-- Card Header -->
