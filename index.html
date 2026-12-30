@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Baldurians — BG3 Campaign Hub</title>
+  <meta name="claude:search" content="Shared session recap page for a Baldur's Gate 3 group playing on PS5. Shows the current location, story timeline, character builds with feats and spells, and a shared loot wishlist, updated after each session. Also called the BG3 campaign hub." />
+  <!-- Tailwind CSS (pinned version) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Google Fonts: Cinzel (display) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0c0d10',
+            slateDark: '#14161b',
+            slateCard: '#1a1d24',
+            slateBorder: '#2a2e39',
+            gold: {
+              DEFAULT: '#c8a45e',
+              light: '#e2c583',
+              muted: '#8f7340',
+            },
+            parchment: {
+              DEFAULT: '#e8e0d0',
+              muted: '#b5ab99',
+              dim: '#7f786b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Keep content clear of phone system bars */
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: dark;
+    }
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+    header.sticky {
+      top: env(safe-area-inset-top, 0px);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      z-index: 10;
+      background: #0c0d10;
+    }
+    /* Subtle dark-fantasy radial glow and custom scrollbar */
+    body {
+      background-color: #0c0d10;
+      background-image:
+        radial-gradient(ellipse at top, rgba(200, 164, 94, 0.08), transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(99, 75, 42, 0.06), transparent 45%);
+      color: #e8e0d0;
+    }
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(200, 164, 94, 0.28), 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+    }
+    .card-surface {
+      background-color: rgba(26, 29, 36, 0.92);
+      border: 1px solid #2a2e39;
+    }
+    /* Hide scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth fade-in for tab switches */
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom checkbox */
+    .bg3-check:checked {
+      background-color: #c8a45e;
+      border-color: #c8a45e;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility Header -->
+  <header class="sticky top-0 z-30 border-b border-slateBorder/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Inline SVG Emblem -->
+        <svg class="w-6 h-6 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L4 7v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-5z" />
+          <path d="M12 7v10M8.5 11.5L12 8l3.5 3.5" />
+        </svg>
+        <span class="font-display font-bold text-sm sm:text-base tracking-wide text-gold-light truncate">
+          Baldurians
+        </span>
+        <span class="hidden sm:inline-block text-xs text-parchment-dim border-l border-slateBorder pl-2.5">
+          PS5 Campaign Hub
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openUpdateBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slateCard hover:bg-slateBorder/70 text-gold-light border border-gold/30 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>How to Update</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- 1. HERO / "AT A GLANCE" BANNER -->
+    <section class="rounded-2xl bg-gradient-to-br from-slateCard via-slateDark to-obsidian p-5 sm:p-7 gold-border-glow relative overflow-hidden">
+      <!-- Subtle decorative corner accent -->
+      <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <!-- Title & Status Badges -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Shared Session Recap</p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-parchment tracking-wide">
+              Baldurians — BG3 Campaign Hub
+            </h1>
+            <p class="text-sm text-parchment-muted flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Current Location: <strong class="text-parchment font-medium">Last Light Inn</strong>
+              </span>
+              <span class="text-slateBorder">•</span>
+              <span class="text-emerald-300/90 text-xs font-medium">Safe Zone / Long Rest Ready</span>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-950/60 text-gold-light border border-gold/30">
+              Act II: Shadow-Cursed Lands
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slateDark text-parchment border border-slateBorder">
+              Party Level 7
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slateDark text-parchment-muted border border-slateBorder">
+              Last Session: Session 14 (Dec 28, 2026)
+            </span>
+          </div>
+        </div>
+
+        <!-- Highlighted "First Thing When We Load In" Callout -->
+        <div class="rounded-xl bg-gold/10 border border-gold/40 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-gold/20 border border-gold/40 flex items-center justify-center shrink-0 text-gold-light">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[11px] uppercase tracking-wider font-bold text-gold-light mb-0.5">
+              First Thing When We Load In
+            </p>
+            <p class="text-sm sm:text-[15px] text-parchment leading-snug">
+              Speak with <strong class="text-gold-light font-semibold">Isobel</strong> upstairs before leaving camp, then head west toward the <strong class="text-gold-light font-semibold">House of Healing</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NAVIGATION TABS -->
+    <nav aria-label="Campaign sections" class="border-b border-slateBorder overflow-x-auto no-scrollbar">
+      <div class="flex gap-1 sm:gap-2 min-w-max" role="tablist">
+        <button data-tab="overview" role="tab" aria-selected="true" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-gold text-gold-light transition-colors whitespace-nowrap cursor-pointer">
+          Overview
+        </button>
+        <button data-tab="timeline" role="tab" aria-selected="false" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-parchment-muted hover:text-parchment transition-colors whitespace-nowrap cursor-pointer">
+          Plot Timeline
+        </button>
+        <button data-tab="builds" role="tab" aria-selected="false" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-parchment-muted hover:text-parchment transition-colors whitespace-nowrap cursor-pointer">
+          Party Builds (4)
+        </button>
+        <button data-tab="loot" role="tab" aria-selected="false" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-parchment-muted hover:text-parchment transition-colors whitespace-nowrap cursor-pointer">
+          Loot &amp; Reminders
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Active Objectives (2 cols) -->
+        <div class="lg:col-span-2 card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slateBorder pb-3">
+            <h2 class="font-display text-lg font-bold text-gold-light">Active Objectives</h2>
+            <span class="text-xs text-parchment-dim">Act II Progress</span>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-parchment-muted">Immediate (Next Session)</h3>
+
+            <div class="rounded-xl bg-slateDark border border-slateBorder p-4 flex items-start gap-3">
+              <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
+              <div>
+                <p class="text-sm font-semibold text-parchment">Seek Protection from the Shadow Curse (Isobel)</p>
+                <p class="text-xs text-parchment-muted mt-1 leading-relaxed">
+                  Meet Selûnite cleric Isobel on the upper floor of Last Light Inn to receive her blessing. Be ready—Jaheira warned us Marcus may make a move.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slateDark border border-slateBorder p-4 flex items-start gap-3">
+              <span class="mt-0.5 w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0"></span>
+              <div>
+                <p class="text-sm font-semibold text-parchment">Investigate the House of Healing (West)</p>
+                <p class="text-xs text-parchment-muted mt-1 leading-relaxed">
+                  Track down the lute/clue tied to the unconscious Flaming Fist (Art Cullagh) and see what Malus Thorm is guarding.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-parchment-muted">Backburner / Act-Wide</h3>
+            <ul class="space-y-2 text-sm text-parchment-muted">
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold mt-0.5">◆</span>
+                <span><strong class="text-parchment font-medium">Infiltrate Moonrise Towers:</strong> Pose as True Souls to learn why Ketheric Thorm is invulnerable and rescue the Tiefling prisoners.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold mt-0.5">◆</span>
+                <span><strong class="text-parchment font-medium">Find the Nightsong:</strong> Shadowheart wants to check the Thorm Mausoleum north of the town square.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold mt-0.5">◆</span>
+                <span><strong class="text-parchment font-medium">Lift the Shadow Curse:</strong> Help Halsin wake Art Cullagh so Thaniel's trail can be followed.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Party Reminders & Quick Snapshot (1 col) -->
+        <div class="space-y-6">
+          <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Party Snapshot</h2>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between py-1.5 border-b border-slateBorder/50">
+                <span class="font-semibold text-parchment">Tav</span>
+                <span class="text-xs text-parchment-muted">Gloom Stalker 5 / Rogue 2</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-slateBorder/50">
+                <span class="font-semibold text-parchment">Shadowheart</span>
+                <span class="text-xs text-parchment-muted">Light Cleric 7</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-slateBorder/50">
+                <span class="font-semibold text-parchment">Karlach</span>
+                <span class="text-xs text-parchment-muted">Berserker Barbarian 7</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <span class="font-semibold text-parchment">Gale</span>
+                <span class="text-xs text-parchment-muted">Evocation Wizard 7</span>
+              </div>
+            </div>
+            <button type="button" onclick="switchTab('builds')" class="w-full py-2 rounded-lg text-xs font-semibold bg-slateDark hover:bg-slateBorder text-gold-light border border-slateBorder transition-colors cursor-pointer">
+              View Full Character Builds →
+            </button>
+          </div>
+
+          <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-3">
+            <h2 class="font-display text-base font-bold text-gold-light">Critical Reminders</h2>
+            <ul class="space-y-2 text-xs sm:text-sm text-parchment-muted">
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400">!</span>
+                <span>Visit <strong class="text-parchment">Dammon</strong> at the forge before leaving—Karlach has 1 Infernal Iron ready for her second upgrade.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400">!</span>
+                <span>Do <strong class="text-parchment">not</strong> unequip the Moonlantern unless Isobel's blessing + light sources are active.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400">!</span>
+                <span>Save <strong class="text-parchment">Long Rest</strong> until after checking merchants for daily restock.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: PLOT TIMELINE -->
+    <section id="tab-timeline" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-xl font-bold text-gold-light">Plot Timeline</h2>
+          <p class="text-xs sm:text-sm text-parchment-muted">Chronological session log. Newest session is pinned at the top and highlighted.</p>
+        </div>
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter timeline by act">
+          <button data-act="all" class="timeline-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold/20 text-gold-light border border-gold/40 cursor-pointer">All</button>
+          <button data-act="act2" class="timeline-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slateCard text-parchment-muted border border-slateBorder hover:text-parchment cursor-pointer">Act II</button>
+          <button data-act="act1" class="timeline-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slateCard text-parchment-muted border border-slateBorder hover:text-parchment cursor-pointer">Act I</button>
+        </div>
+      </div>
+
+      <div id="timelineList" class="space-y-4">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- TAB 3: PARTY BUILDS -->
+    <section id="tab-builds" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-display text-xl font-bold text-gold-light">Party Builds &amp; Strategy</h2>
+          <p class="text-xs sm:text-sm text-parchment-muted">Updated from PS5 character sheets. Level 7 snapshot with planned level-ups and gear targets.</p>
+        </div>
+      </div>
+
+      <div id="buildsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- TAB 4: LOOT & REMINDERS -->
+    <section id="tab-loot" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Before Next Long Rest Checklist -->
+        <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slateBorder pb-3">
+            <div>
+              <h2 class="font-display text-lg font-bold text-gold-light">Before Next Long Rest</h2>
+              <p class="text-xs text-parchment-muted">Interactive checklist (saved locally in your browser)</p>
+            </div>
+            <span id="checklistProgress" class="text-xs font-semibold text-gold-light bg-gold/10 px-2.5 py-1 rounded-full border border-gold/30">0 / 4</span>
+          </div>
+
+          <div id="checklistContainer" class="space-y-2.5">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Shared Quest Items -->
+        <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Shared Quest Items</h2>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
+              <div>
+                <p class="font-semibold text-parchment">Moonlantern (Dolly Dolly Dolly)</p>
+                <p class="text-xs text-parchment-muted">Prevents deep shadow curse damage</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Held by Tav</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
+              <div>
+                <p class="font-semibold text-parchment">Infernal Iron (x1)</p>
+                <p class="text-xs text-parchment-muted">For Karlach's heart upgrade with Dammon</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Held by Karlach</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
+              <div>
+                <p class="font-semibold text-parchment">Mysterious Artefact (Astral Prism)</p>
+                <p class="text-xs text-parchment-muted">Shields party from the Absolute's voice</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Held by Shadowheart</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder">
+              <div>
+                <p class="font-semibold text-parchment">Blood of Lathander</p>
+                <p class="text-xs text-parchment-muted">Act I Creche relic (blinds nearby undead)</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slateCard text-gold-light border border-slateBorder shrink-0">Equipped: Shadowheart</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unresolved Loot Wishlist (Full Width) -->
+        <div class="lg:col-span-2 card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <h2 class="font-display text-lg font-bold text-gold-light border-b border-slateBorder pb-3">Unresolved Loot Wishlist</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Tav</p>
+              <p class="text-sm font-semibold text-parchment">Risky Ring / Ne'er Misser</p>
+              <p class="text-xs text-parchment-muted">Check Araj &amp; Roah Moonglow at Moonrise Towers.</p>
+            </div>
+            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Shadowheart</p>
+              <p class="text-sm font-semibold text-parchment">Luminous Gloves / Coruscation Ring</p>
+              <p class="text-xs text-parchment-muted">Stack more Radiant Orbs around the inn/cellar.</p>
+            </div>
+            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Karlach</p>
+              <p class="text-sm font-semibold text-parchment">Potion of Everlasting Vigour</p>
+              <p class="text-xs text-parchment-muted">Permanent +2 STR from Araj at Moonrise Towers.</p>
+            </div>
+            <div class="rounded-xl bg-slateDark border border-slateBorder p-3.5 space-y-1">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Gale</p>
+              <p class="text-sm font-semibold text-parchment">Potent Robe / Spellmight gear</p>
+              <p class="text-xs text-parchment-muted">Rescue Tiefling prisoners for Alfira's reward.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slateBorder/70 mt-8 py-5 text-center text-xs text-parchment-dim">
+    <p>Baldurians • Living BG3 Campaign Hub • PS5 Group Recap</p>
+  </footer>
+
+  <!-- "HOW TO UPDATE" MODAL -->
+  <div id="updateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
+    <div class="w-full max-w-lg rounded-2xl bg-slateCard border border-gold/40 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slateBorder bg-slateDark">
+        <h3 id="updateModalTitle" class="font-display text-lg font-bold text-gold-light">How to Update After a Session</h3>
+        <button id="closeUpdateBtn" type="button" class="text-parchment-muted hover:text-parchment p-1 rounded-lg cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto text-sm text-parchment-muted">
+        <p>Before logging off PS5, grab these screenshots using the <strong class="text-parchment">Create button</strong> (turn on <em>Auto-Upload to PS App</em> so everyone can share from their phone in seconds):</p>
+
+        <div class="rounded-xl bg-slateDark border border-slateBorder p-4 space-y-2">
+          <h4 class="text-xs uppercase tracking-wider font-bold text-gold-light">From the Host (World State)</h4>
+          <ul class="space-y-1.5 list-disc list-inside text-xs sm:text-sm">
+            <li><strong class="text-parchment">Journal — Active Quests:</strong> Main questline + active side quests.</li>
+            <li><strong class="text-parchment">Journal — Completed (newest only):</strong> What finished this session.</li>
+            <li><strong class="text-parchment">Map / Location:</strong> Where the party is standing or camped.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-slateDark border border-slateBorder p-4 space-y-2">
+          <h4 class="text-xs uppercase tracking-wider font-bold text-gold-light">From Each Player (Character Sheet)</h4>
+          <ul class="space-y-1.5 list-disc list-inside text-xs sm:text-sm">
+            <li><strong class="text-parchment">Main Sheet:</strong> Class, subclass, level, HP, AC, ability scores &amp; gear.</li>
+            <li><strong class="text-parchment">Feats / Features:</strong> Any new feats, maneuvers, or class traits.</li>
+            <li><strong class="text-parchment">Spellbook:</strong> Prepared/known spells (casters).</li>
+            <li><strong class="text-parchment">1-Line Note:</strong> Next level-up plan or loot wish.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slateBorder bg-slateDark flex justify-end">
+        <button id="doneUpdateBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-gold text-obsidian hover:bg-gold-light transition-colors cursor-pointer">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Sample Campaign Data -->
+  <script>
+    // ---------- 1. CAMPAIGN DATA ----------
+
+    const TIMELINE_EVENTS = [
+      {
+        id: 's14',
+        act: 'act2',
+        session: 'Session 14',
+        date: 'Dec 28, 2026',
+        title: 'Arrived at Last Light Inn & Ambush on the Drider',
+        newest: true,
+        summary: 'Entered the Shadow-Cursed Lands via the Mountain Pass, ambushed Kar’niss with the Harpers, claimed the Moonlantern, and reached safety at Last Light Inn.',
+        decisions: [
+          'Spared Dolly Dolly Dolly inside the Moonlantern to earn permanent curse protection.',
+          'Spoke with Jaheira and vouched for the party using the Astral Prism.',
+          'Confirmed Dammon, Rolan, and Alfira survived Act I and are currently inside the inn.'
+        ]
+      },
+      {
+        id: 's13',
+        act: 'act2',
+        session: 'Session 13',
+        date: 'Dec 12, 2026',
+        title: 'Departure from the Githyanki Crèche',
+        newest: false,
+        summary: 'Claimed the Blood of Lathander beneath Rosymorn Monastery after solving the ceremonial weapon puzzle, then headed south into the cursed mists.',
+        decisions: [
+          'Shadowheart equipped the Blood of Lathander for Act II undead encounters.',
+          'Lae’zel stayed at camp while we cleared the vault.'
+        ]
+      },
+      {
+        id: 's12',
+        act: 'act1',
+        session: 'Session 11–12',
+        date: 'Nov 22, 2026',
+        title: 'Grymforge & The Underdark Crossing',
+        newest: false,
+        summary: 'Defeated Grym using the forge hammer, freed the trapped gnomes and True Soul Nere, and forged Adamantine Scale Mail + Adamantine Shield.',
+        decisions: [
+          'Forged Adamantine Scale Mail for Shadowheart and the Shield for Gale/frontline swap.',
+          'Took the Grymforge elevator scout route before pivoting back to grab the Crèche relic.'
+        ]
+      },
+      {
+        id: 's10',
+        act: 'act1',
+        session: 'Session 1–10',
+        date: 'Oct 2026',
+        title: 'The Emerald Grove & Goblin Camp',
+        newest: false,
+        summary: 'Survived the Nautiloid crash, recruited the core party, exposed Kagha’s Shadow Druid plot, and eliminated all three goblin leaders to save the Tieflings.',
+        decisions: [
+          'Rescued Halsin and celebrated the Tiefling party at camp.',
+          'Karlach received her first Infernal Iron heart upgrade from Dammon.'
+        ]
+      }
+    ];
+
+    const PARTY_BUILDS = [
+      {
+        name: 'Tav',
+        race: 'Wood Elf',
+        classLine: 'Gloom Stalker Ranger 5 / Rogue 2',
+        role: 'Striker / Scout',
+        hp: 58,
+        ac: 17,
+        level: 7,
+        accent: 'border-emerald-500/40',
+        badge: 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30',
+        stats: { STR: 10, DEX: 18, CON: 14, INT: 10, WIS: 14, CHA: 12 },
+        feats: ['Sharpshooter (Lvl 4)', 'Archery Fighting Style'],
+        abilities: ['Dread Ambusher', 'Cunning Action (Dash/Disengage/Hide)', 'Sneak Attack (1d6)', 'Hunter’s Mark', 'Pass Without Trace'],
+        gear: ['Titanstring Bow', 'Club of Hill Giant Strength (off-hand)', 'Yuan-Ti Scale Mail', 'Caustic Band'],
+        strategy: 'Level 8: Rogue 3 (Assassin) for guaranteed crits on surprised enemies. Keep Initiative high and always initiate combat from stealth. Loot wish: Risky Ring from Moonrise.'
+      },
+      {
+        name: 'Shadowheart',
+        race: 'Half-High Elf',
+        classLine: 'Light Domain Cleric 7',
+        role: 'Support / Radiant Orb',
+        hp: 56,
+        ac: 19,
+        level: 7,
+        accent: 'border-amber-500/40',
+        badge: 'bg-amber-950/60 text-amber-300 border-amber-500/30',
+        stats: { STR: 12, DEX: 14, CON: 16, INT: 10, WIS: 18, CHA: 10 },
+        feats: ['War Caster (Lvl 4)'],
+        abilities: ['Radiance of the Dawn', 'Warding Flare', 'Spirit Guardians', 'Fireball', 'Mass Healing Word', 'Revivify'],
+        gear: ['Blood of Lathander', 'Luminous Armour', 'Adamantine Shield', 'Whispering Promise'],
+        strategy: 'Pop Spirit Guardians and run into undead packs to stack Radiant Orbs (massively lowering enemy hit chance). Level 8: ASI (+2 WIS to 20) for higher save DC. Loot wish: Coruscation Ring.'
+      },
+      {
+        name: 'Karlach',
+        race: 'Zariel Tiefling',
+        classLine: 'Berserker Barbarian 7',
+        role: 'Frontline Tank / Thrower',
+        hp: 84,
+        ac: 16,
+        level: 7,
+        accent: 'border-rose-500/40',
+        badge: 'bg-rose-950/60 text-rose-300 border-rose-500/30',
+        stats: { STR: 18, DEX: 14, CON: 16, INT: 8, WIS: 10, CHA: 10 },
+        feats: ['Tavern Brawler (Lvl 4)'],
+        abilities: ['Frenzied Throw', 'Enraged Throw (Prone)', 'Reckless Attack', 'Feral Instinct', 'Extra Attack'],
+        gear: ['Returning Pike', 'Ring of Flinging', 'Gloves of Uninhibited Kushigo', 'The Graceful Cloth / Medium'],
+        strategy: 'Use Enraged Throw from high ground to knock casters prone and trigger huge Tavern Brawler bonus damage. Level 8: Fighter/Thief Rogue dip planning. Loot wish: Potion of Everlasting Vigour (+2 STR).'
+      },
+      {
+        name: 'Gale',
+        race: 'Human',
+        classLine: 'Evocation Wizard 7',
+        role: 'AOE Blaster / Control',
+        hp: 46,
+        ac: 15,
+        level: 7,
+        accent: 'border-sky-500/40',
+        badge: 'bg-sky-950/60 text-sky-300 border-sky-500/30',
+        stats: { STR: 8, DEX: 14, CON: 14, INT: 18, WIS: 12, CHA: 10 },
+        feats: ['Alert (Lvl 4)'],
+        abilities: ['Sculpt Spells (No Friendly Fire)', 'Fireball', 'Counterspell', 'Haste', 'Magic Missile', 'Wall of Fire'],
+        gear: ['Melf’s First Staff', 'Protecty Sparkswall', 'Spellsparkler (swap)', 'Amulet of Misty Step'],
+        strategy: 'Because of Sculpt Spells, drop Fireball & Wall of Fire right on top of Karlach/Shadowheart safely. Hold Counterspell reactions for enemy mages. Level 8: ASI (+2 INT to 20).'
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', text: 'Talk to Isobel upstairs before leaving Last Light Inn', checked: false },
+      { id: 'c2', text: 'Give Dammon the Infernal Iron for Karlach’s second upgrade', checked: false },
+      { id: 'c3', text: 'Check Quartermaster Talli for camp supplies & arrows', checked: true },
+      { id: 'c4', text: 'Ensure Shadowheart has Spirit Guardians & Daylight prepared', checked: false }
+    ];
+
+    // ---------- 2. RENDER FUNCTIONS ----------
+
+    function renderTimeline(filterAct = 'all') {
+      const container = document.getElementById('timelineList');
+      const items = filterAct === 'all'
+        ? TIMELINE_EVENTS
+        : TIMELINE_EVENTS.filter(ev => ev.act === filterAct);
+
+      container.innerHTML = items.map(ev => `
+        <details class="group card-surface rounded-2xl overflow-hidden ${ev.newest ? 'ring-1 ring-gold/50' : ''}" ${ev.newest ? 'open' : ''}>
+          <summary class="list-none cursor-pointer p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-slateDark/60 transition-colors">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${ev.newest ? 'bg-gold/20 text-gold-light border border-gold/40' : 'bg-slateDark text-parchment-muted border border-slateBorder'}">
+                  ${ev.session}
+                </span>
+                <span class="text-xs text-parchment-dim">${ev.date}</span>
+                ${ev.newest ? '<span class="text-[11px] uppercase tracking-wider font-bold text-gold-light">Latest</span>' : ''}
+              </div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-parchment">${ev.title}</h3>
+            </div>
+            <svg class="w-5 h-5 text-parchment-muted shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slateBorder/60 space-y-3 bg-slateDark/40">
+            <p class="text-sm text-parchment-muted leading-relaxed pt-2">${ev.summary}</p>
+            <div class="space-y-1.5">
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-gold-light">Key Decisions</p>
+              <ul class="space-y-1 text-xs sm:text-sm text-parchment">
+                ${ev.decisions.map(d => `<li class="flex items-start gap-2"><span class="text-gold mt-0.5">◆</span><span>${d}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </details>
+      `).join('');
+    }
+
+    function renderBuilds() {
+      const grid = document.getElementById('buildsGrid');
+      grid.innerHTML = PARTY_BUILDS.map(char => `
+        <article class="card-surface rounded-2xl p-5 sm:p-6 border ${char.accent} flex flex-col gap-4">
+          <!-- Card Header -->
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slateBorder pb-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-display text-xl font-bold text-parchment">${char.name}</h3>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${char.badge}">${char.role}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-parchment-muted mt-0.5">${char.race} • ${char.classLine}</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-slateDark border border-slateBorder text-rose-300">HP ${char.hp}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slateDark border border-slateBorder text-sky-300">AC ${char.ac}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slateDark border border-slateBorder text-gold-light">Lvl ${char.level}</span>
+            </div>
+          </div>
+
+          <!-- Ability Scores Grid -->
+          <div class="grid grid-cols-6 gap-1.5 text-center">
+            ${Object.entries(char.stats).map(([key, val]) => `
+              <div class="rounded-lg bg-slateDark border border-slateBorder py-1.5">
+                <p class="text-[10px] font-semibold text-parchment-dim">${key}</p>
+                <p class="text-sm font-bold text-parchment">${val}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Feats & Abilities -->
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-gold-light mb-1">Feats / Fighting Style</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${char.feats.map(f => `<span class="px-2 py-0.5 rounded-md bg-slateDark border border-slateBorder text-parchment">${f}</span>`).join('')}
+              </div>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-gold-light mb-1">Prepared Spells / Key Abilities</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${char.abilities.map(a => `<span class="px-2 py-0.5 rounded-md bg-slateDark/80 border border-slateBorder/70 text-parchment-muted">${a}</span>`).join('')}
+              </div>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-gold-light mb-1">Equipped Synergy Gear</p>
+              <p class="text-parchment-muted leading-relaxed">${char.gear.join(' • ')}</p>
+            </div>
+          </div>
+
+          <!-- Planned Build Strategy Box -->
+          <div class="mt-auto rounded-xl bg-gold/10 border border-gold/30 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider font-bold text-gold-light mb-1">Planned Build Strategy</p>
+            <p class="text-xs sm:text-sm text-parchment leading-relaxed">${char.strategy}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function loadChecklist() {
+      try {
+        const saved = localStorage.getItem('bg3_hub_checklist_v1');
+        return saved ? JSON.parse(saved) : DEFAULT_CHECKLIST;
+      } catch {
+        return DEFAULT_CHECKLIST;
+      }
+    }
+
+    function saveChecklist(items) {
+      try {
+        localStorage.setItem('bg3_hub_checklist_v1', JSON.stringify(items));
+      } catch {
+        // Ignore storage errors in restricted frames
+      }
+    }
+
+    function renderChecklist() {
+      const items = loadChecklist();
+      const container = document.getElementById('checklistContainer');
+      const doneCount = items.filter(i => i.checked).length;
+      document.getElementById('checklistProgress').textContent = `${doneCount} / ${items.length}`;
+
+      container.innerHTML = items.map(item => `
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-slateDark border border-slateBorder hover:border-gold/40 cursor-pointer transition-colors">
+          <input type="checkbox" data-id="${item.id}" class="bg3-check mt-0.5 w-4 h-4 rounded border-slateBorder accent-gold cursor-pointer" ${item.checked ? 'checked' : ''} />
+          <span class="text-sm ${item.checked ? 'line-through text-parchment-dim' : 'text-parchment'}">${item.text}</span>
+        </label>
+      `).join('');
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(box => {
+        box.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-id');
+          const updated = loadChecklist().map(item =>
+            item.id === id ? { ...item, checked: e.target.checked } : item
+          );
+          saveChecklist(updated);
+          renderChecklist();
+        });
+      });
+    }
+
+    // ---------- 3. TAB SWITCHING & MODAL ----------
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('border-gold', active);
+        btn.classList.toggle('text-gold-light', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-parchment-muted', !active);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    // Timeline filter buttons
+    document.querySelectorAll('.timeline-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-act');
+        document.querySelectorAll('.timeline-filter').forEach(b => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? 'timeline-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold/20 text-gold-light border border-gold/40 cursor-pointer'
+            : 'timeline-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slateCard text-parchment-muted border border-slateBorder hover:text-parchment cursor-pointer';
+        });
+        renderTimeline(act);
+      });
+    });
+
+    // Modal controls
+    const updateModal = document.getElementById('updateModal');
+    const openModal = () => { updateModal.classList.remove('hidden'); updateModal.classList.add('flex'); };
+    const closeModal = () => { updateModal.classList.add('hidden'); updateModal.classList.remove('flex'); };
+
+    document.getElementById('openUpdateBtn').addEventListener('click', openModal);
+    document.getElementById('closeUpdateBtn').addEventListener('click', closeModal);
+    document.getElementById('doneUpdateBtn').addEventListener('click', closeModal);
+    updateModal.addEventListener('click', (e) => { if (e.target === updateModal) closeModal(); });
+
+    // Initial render
+    renderTimeline('all');
+    renderBuilds();
+    renderChecklist();
+  </script>
+</body>
+</html>
