@@ -382,23 +382,39 @@
 
     const PARTY_BUILDS = [
       {
-        name: 'Character 1 (name not shown)',
+        name: 'Jungtha',
         race: 'Half-Orc',
         classLine: 'Cleric 1 (Life Domain) / Bard 5 (College of Lore)',
-        role: 'Not captured',
+        role: 'Support caster',
         hp: 51,
         ac: 21,
         level: 6,
         accent: 'border-amber-500/40',
         badge: 'bg-amber-950/60 text-amber-300 border-amber-500/30',
         stats: { STR: 8, DEX: 14, CON: 16, INT: 8, WIS: 12, CHA: 18 },
-        feats: [],
-        abilities: ['Background: Outlander', 'Deity: Oghma', 'Saving throws: WIS, CHA', 'Initiative +2 · Movement 40ft · Darkvision 40ft'],
-        gear: ['Equipped items not named in this screenshot'],
-        strategy: 'Not captured yet. Feats, spells, and the build plan need the Inventory, Characteristics, and spellbook screenshots from this player.'
+        feats: ['Ability Improvement: CHA +2 (character level 5)'],
+        abilities: [
+          'L1 Cleric: cantrips Resistance, Guidance, Sacred Flame. Prepared: Sanctuary, Command',
+          'L2 Bard 1: cantrips Vicious Mockery, Friends. Spells Healing Word, Dissonant Whispers, Tasha’s Hideous Laughter, Longstrider',
+          'L3 Bard 2: Speak with Animals',
+          'L4 Bard 3 (College of Lore): Hold Person. Cutting Words unlocks here',
+          'L5 Bard 4: cantrip Mage Hand. Spell Blindness',
+          'L6 Bard 5: Hypnotic Pattern',
+          'L7 Bard 6: Glyph of Warding. Magical Secrets: Mass Healing Word, Hunger of Hadar',
+          'L8 Cleric 2: Create Water, Preserve Life',
+          'L9 Bard 7: Confusion',
+          'L10 Bard 8: Cloud of Daggers',
+          'L11 Bard 9: Hold Monster. Swap Blindness for Dominate Person',
+          'L12 Bard 10: cantrip Light. Greater Restoration. Magical Secrets: Banishing Smite, Conjure Elemental'
+        ],
+        gear: [
+          'The Whispering Promise', 'Ring of Salving', 'Boots of Aid and Comfort', 'The Reviving Hands',
+          'Hellrider’s Pride', 'Amulet of the Devout', 'Helm of Balduran', 'Cloak of Protection',
+          'Adamantine Splint Armour', 'Viconia’s Walking Fortress', 'Darkfire Shortbow', 'Phalar Aluve'
+        ],
+        strategy: 'Cutting Words (verified, bg3.wiki): a reaction that spends one Bardic Inspiration charge to give an enemy a penalty die on an attack roll, ability check, or saving throw. The die is 1d6, becoming 1d8 at Bard 5 and 1d10 at Bard 10. Range 18m. Note: Fextralife calls it an Action in one line but lists its type as Reaction. Use it on enemy attacks against the party. Plan goes to Cleric 2 / Bard 10 at character level 12.'
       }
     ];
-
 
     const DEFAULT_CHECKLIST = [];
 
